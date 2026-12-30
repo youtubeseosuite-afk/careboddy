@@ -1,0 +1,22 @@
+/*
+ * Fil: app/globals.css
+ * Status: NY
+ * Fælles farver, skrift og fokusmarkering for hele platformen.
+ */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+
+  --color-paper: #f3f7f8;
+  --color-ink: #12303b;
+  --color-muted: #4a636d;
+  --color-line: #cbd9de;
+  --color-brand: #0b5c73;
+  --color-notice: #ffd667;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+}
