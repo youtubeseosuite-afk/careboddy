@@ -1,11 +1,12 @@
 // Fil: app/admin/[org]/license-form.tsx
-// Status: NY
+// Status: OPDATERET (kun import ændret)
 // Formular til licens og betaling på virksomhedens side.
 
 "use client";
 
 import { startTransition, useActionState } from "react";
-import { inputClass, ResultBox } from "@/components/result-box";
+import { inputClass } from "@/components/input-class";
+import { ResultBox } from "@/components/result-box";
 import { statusNames, type License } from "@/lib/license";
 import { updateLicense } from "./actions";
 

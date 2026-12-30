@@ -1,14 +1,12 @@
 // Fil: components/result-box.tsx
-// Status: NY
+// Status: OPDATERET (udseende for felter flyttet til input-class.ts)
 // Viser svaret fra en formular og eventuelt et link, der kan kopieres.
 
 "use client";
 
 import { useState } from "react";
+import { inputClass } from "@/components/input-class";
 import type { Result } from "@/lib/password-link";
-
-export const inputClass =
-  "mt-1 block w-full rounded-lg border border-muted bg-white px-4 py-3";
 
 export function ResultBox({ result }: { result: Result }) {
   const [copied, setCopied] = useState<string>();

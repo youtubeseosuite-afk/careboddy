@@ -1,18 +1,19 @@
 // Fil: app/procedurehjaelper/[org]/[version]/page.tsx
-// Status: NY
+// Status: OPDATERET (ingen kladder, kan tages ud af brug)
 // Én version af en procedure, delt op i punkter med den originale tekst.
 
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isUuid, requireLeader } from "@/lib/require-leader";
-import { DeleteDraftForm } from "../forms";
+import { RetireForm } from "../retire-form";
 
 export const metadata: Metadata = { title: "Procedure" };
 
 type Version = {
   version: number;
   status: string;
+  procedure_id: string;
   source_filename: string;
   created_at: string;
   procedures: { title: string } | null;
@@ -36,7 +37,7 @@ export default async function VersionPage({
   const { data, error } = await supabase
     .from("procedure_versions")
     .select(
-      "version, status, source_filename, created_at, procedures(title), procedure_points(id, position, heading, original_text)",
+      "version, status, procedure_id, source_filename, created_at, procedures(title), procedure_points(id, position, heading, original_text)",
     )
     .eq("id", id)
     .eq("organization_id", org)
@@ -45,7 +46,6 @@ export default async function VersionPage({
   if (!data) notFound();
 
   const points = data.procedure_points.sort((a, b) => a.position - b.position);
-  const draft = data.status === "draft";
   const pdfTable =
     data.source_filename.toLowerCase().endsWith(".pdf") &&
     points.some((p) => p.original_text.includes(" | "));
@@ -66,12 +66,15 @@ export default async function VersionPage({
         })}
       </p>
 
-      {draft && (
+      {data.status !== "approved" && (
         <p className="mt-6 rounded-lg bg-notice px-4 py-3">
-          Det er en kladde. Medarbejderne kan ikke se den. Tjek, at al tekst er
-          kommet med fra filen.
-          {pdfTable &&
-            " Filen har en tabel, og tomme felter i en PDF kan ikke ses. Upload den som Word, hvis du har den."}
+          Denne version er ikke længere i brug.
+        </p>
+      )}
+      {pdfTable && (
+        <p className="mt-6 rounded-lg bg-notice px-4 py-3">
+          Filen har en tabel, og tomme felter i en PDF kan ikke ses. Tjek
+          tabellen, eller upload den som Word.
         </p>
       )}
 
@@ -91,9 +94,9 @@ export default async function VersionPage({
         ))}
       </ol>
 
-      {draft && (
+      {data.status === "approved" && (
         <div className="mt-8">
-          <DeleteDraftForm org={org} version={id} />
+          <RetireForm org={org} procedure={data.procedure_id} />
         </div>
       )}
     </>
