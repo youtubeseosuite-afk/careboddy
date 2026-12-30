@@ -1,8 +1,8 @@
 // Fil: app/page.tsx
-// Status: OPDATERET
+// Status: OPDATERET (Careboddy kan åbnes, mens det er under udvikling)
 // Forsiden med listen over værktøjer. Et nyt værktøj tilføjes i "tools".
 // "slug" er adressen og holdes neutral, så navnet kan ændres uden døde links.
-// Et værktøj får først et link, når "ready" er sat til true.
+// "ready: false" viser mærket "Under udvikling".
 
 import Link from "next/link";
 
@@ -48,18 +48,12 @@ export default function HomePage() {
       <ul className="mt-10 space-y-4">
         {tools.map((tool) => (
           <li key={tool.slug}>
-            {tool.ready ? (
-              <Link
-                href={`/${tool.slug}`}
-                className="block rounded-lg border border-line bg-white p-6 hover:border-brand"
-              >
-                <ToolContent tool={tool} />
-              </Link>
-            ) : (
-              <div className="rounded-lg border border-line bg-white p-6">
-                <ToolContent tool={tool} />
-              </div>
-            )}
+            <Link
+              href={`/${tool.slug}`}
+              className="block rounded-lg border border-line bg-white p-6 hover:border-brand"
+            >
+              <ToolContent tool={tool} />
+            </Link>
           </li>
         ))}
       </ul>
