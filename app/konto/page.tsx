@@ -1,5 +1,5 @@
 // Fil: app/konto/page.tsx
-// Status: OPDATERET (leder kan gå til sine brugere)
+// Status: OPDATERET (leder kan gå til procedurer)
 // Viser hvem der er logget ind, arbejdsplads og rolle. Herfra logger man ud.
 // Er man ikke logget ind, sendes man til /login.
 
@@ -84,12 +84,20 @@ export default async function AccountPage() {
                 {m.full_name}, {roleNames[m.role] ?? m.role}
               </span>
               {m.role === "leader" && (
-                <Link
-                  href={`/brugere/${m.organization_id}`}
-                  className="mt-2 inline-block text-brand underline"
-                >
-                  Tilføj og ret brugere
-                </Link>
+                <span className="mt-3 flex flex-col items-start gap-2">
+                  <Link
+                    href={`/procedurehjaelper/${m.organization_id}`}
+                    className="text-brand underline"
+                  >
+                    Procedurer
+                  </Link>
+                  <Link
+                    href={`/brugere/${m.organization_id}`}
+                    className="text-brand underline"
+                  >
+                    Tilføj og ret brugere
+                  </Link>
+                </span>
               )}
             </li>
           ))}
