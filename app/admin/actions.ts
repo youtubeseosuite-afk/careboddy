@@ -1,5 +1,5 @@
 // Fil: app/admin/actions.ts
-// Status: OPDATERET (link flyttet til lib)
+// Status: OPDATERET (fælles tjek af administrator)
 // Opretter arbejdsplads, licens og leder, og laver link til at vælge adgangskode.
 // Alle funktioner tjekker først, at brugeren er administrator.
 
@@ -7,33 +7,19 @@
 
 import { revalidatePath } from "next/cache";
 import { passwordLink, type Result } from "@/lib/password-link";
+import { getAdmin } from "@/lib/require-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
 
 const TECHNICAL: Result = {
   ok: false,
   message: "Noget gik galt, og intet er gemt. Prøv igen om lidt.",
 };
 
-async function isAdmin() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return false;
-  const { data } = await supabase
-    .from("platform_admins")
-    .select("user_id")
-    .eq("user_id", user.id)
-    .maybeSingle();
-  return Boolean(data);
-}
-
 export async function createWorkplace(
   _previous: Result,
   formData: FormData,
 ): Promise<Result> {
-  if (!(await isAdmin())) return { ok: false, message: "Du har ikke adgang." };
+  if (!(await getAdmin())) return { ok: false, message: "Du har ikke adgang." };
 
   const name = String(formData.get("name") ?? "").trim();
   const seats = Number(formData.get("seats"));
@@ -112,7 +98,7 @@ export async function newPasswordLink(
   _previous: Result,
   formData: FormData,
 ): Promise<Result> {
-  if (!(await isAdmin())) return { ok: false, message: "Du har ikke adgang." };
+  if (!(await getAdmin())) return { ok: false, message: "Du har ikke adgang." };
 
   try {
     const admin = createAdminClient();

@@ -1,11 +1,12 @@
 // Fil: app/admin/page.tsx
-// Status: NY
+// Status: OPDATERET (navnet er et link, og betaling vises)
 // Administratorsiden: opret arbejdspladser og se licens, forbrug og ledere.
 // Kun for administratorer. Alle andre får "siden findes ikke".
 
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import Link from "next/link";
+import { payment, type License } from "@/lib/license";
+import { requireAdmin } from "@/lib/require-admin";
 import { CreateWorkplaceForm, NewLinkForm } from "./forms";
 
 export const metadata: Metadata = { title: "Administrator" };
@@ -13,29 +14,17 @@ export const metadata: Metadata = { title: "Administrator" };
 type Workplace = {
   id: string;
   name: string;
-  licenses: { seat_limit: number } | null;
+  licenses: License | null;
   members: { user_id: string; full_name: string; role: string; active: boolean }[];
 };
 
 export default async function AdminPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
-
-  const admin = await supabase
-    .from("platform_admins")
-    .select("user_id")
-    .eq("user_id", user.id)
-    .maybeSingle();
-  if (admin.error) throw new Error(admin.error.message);
-  if (!admin.data) notFound();
+  const supabase = await requireAdmin();
 
   const { data, error } = await supabase
     .from("organizations")
     .select(
-      "id, name, licenses(seat_limit), members(user_id, full_name, role, active)",
+      "id, name, licenses(seat_limit, status, paid_until), members(user_id, full_name, role, active)",
     )
     .order("name")
     .returns<Workplace[]>();
@@ -53,14 +42,27 @@ export default async function AdminPage() {
       <ul className="mt-5 space-y-4">
         {data.map((workplace) => {
           const active = workplace.members.filter((m) => m.active);
+          const pay = payment(workplace.licenses);
           return (
             <li
               key={workplace.id}
               className="rounded-lg border border-line bg-white p-6"
             >
-              <h3 className="text-xl font-bold">{workplace.name}</h3>
+              <h3 className="text-xl font-bold">
+                <Link
+                  href={`/admin/${workplace.id}`}
+                  className="text-brand underline"
+                >
+                  {workplace.name}
+                </Link>
+              </h3>
               <p className="mt-1 text-muted">
                 {active.length} af {workplace.licenses?.seat_limit ?? 0} brugere
+              </p>
+              <p className="mt-1">
+                <span className={pay.paid ? "" : "rounded bg-notice px-2 py-0.5"}>
+                  {pay.text}
+                </span>
               </p>
               {active
                 .filter((m) => m.role === "leader")
