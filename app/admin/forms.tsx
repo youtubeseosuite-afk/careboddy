@@ -1,11 +1,12 @@
 // Fil: app/admin/forms.tsx
-// Status: OPDATERET (svarboks flyttet til components)
+// Status: OPDATERET (kun import ændret)
 // Formularer på administratorsiden: opret arbejdsplads og lav nyt link.
 
 "use client";
 
 import { useActionState } from "react";
-import { inputClass, ResultBox } from "@/components/result-box";
+import { inputClass } from "@/components/input-class";
+import { ResultBox } from "@/components/result-box";
 import { createWorkplace, newPasswordLink } from "./actions";
 
 export function CreateWorkplaceForm() {

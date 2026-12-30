@@ -1,11 +1,12 @@
 // Fil: app/brugere/[org]/forms.tsx
-// Status: NY
+// Status: OPDATERET (kun import ændret)
 // Lederens formularer: tilføj bruger, slå til og fra, nyt link.
 
 "use client";
 
 import { useActionState } from "react";
-import { inputClass, ResultBox } from "@/components/result-box";
+import { inputClass } from "@/components/input-class";
+import { ResultBox } from "@/components/result-box";
 import { addMember, newMemberLink, setActive } from "./actions";
 
 const linkButton =

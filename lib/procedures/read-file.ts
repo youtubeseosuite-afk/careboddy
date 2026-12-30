@@ -1,6 +1,6 @@
 // Fil: lib/procedures/read-file.ts
-// Status: NY
-// Læser teksten ud af en PDF eller Word-fil som linjer, i original rækkefølge.
+// Status: OPDATERET (læser også ældre Word-filer)
+// Læser teksten ud af en PDF- eller Word-fil (.docx og .doc) som linjer, i original rækkefølge.
 
 export type Line = { text: string; heading: boolean };
 
@@ -175,16 +175,40 @@ async function readPdf(data: Buffer): Promise<Line[]> {
   return lines;
 }
 
-export type FileKind = "pdf" | "word";
+async function readOldWord(data: Buffer): Promise<Line[]> {
+  const { default: WordExtractor } = await import("word-extractor");
+  const document = await new WordExtractor().extract(data);
+  return document
+    .getBody()
+    .split("\n")
+    .map((raw) => {
+      // En række i en tabel har tabulator efter hvert felt. Tomme felter skal med.
+      const row = /\t\s*$/.test(raw);
+      const text = row
+        ? raw
+            .replace(/\t[^\t]*$/, "")
+            .split("\t")
+            .map((cell) => clean(cell) || "(tomt)")
+            .join(" | ")
+        : clean(raw);
+      return { text, heading: false };
+    })
+    .filter((line) => line.text);
+}
+
+export type FileKind = "pdf" | "docx" | "doc";
 
 // Ser på filens indhold og ikke kun på navnet.
 export function fileKind(data: Buffer): FileKind | null {
   if (data.subarray(0, 1024).includes("%PDF-")) return "pdf";
-  if (data.subarray(0, 4).equals(Buffer.from([0x50, 0x4b, 3, 4])))
-    return "word";
+  if (data.subarray(0, 4).equals(Buffer.from([0x50, 0x4b, 3, 4]))) return "docx";
+  if (data.subarray(0, 4).equals(Buffer.from([0xd0, 0xcf, 0x11, 0xe0]))) {
+    return "doc";
+  }
   return null;
 }
 
 export function readLines(data: Buffer, kind: FileKind) {
-  return kind === "pdf" ? readPdf(data) : readWord(data);
+  if (kind === "pdf") return readPdf(data);
+  return kind === "docx" ? readWord(data) : readOldWord(data);
 }
