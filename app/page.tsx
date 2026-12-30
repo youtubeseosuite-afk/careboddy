@@ -1,6 +1,7 @@
 // Fil: app/page.tsx
-// Status: NY
+// Status: OPDATERET
 // Forsiden med listen over værktøjer. Et nyt værktøj tilføjes i "tools".
+// "slug" er adressen og holdes neutral, så navnet kan ændres uden døde links.
 // Et værktøj får først et link, når "ready" er sat til true.
 
 import Link from "next/link";
@@ -15,7 +16,7 @@ type Tool = {
 const tools: Tool[] = [
   {
     slug: "procedurehjaelper",
-    name: "Procedurehjælper",
+    name: "Careboddy",
     description:
       "Stil et spørgsmål og få et kort svar ud fra din arbejdsplads' egne procedurer. Kilden vises altid.",
     ready: false,
