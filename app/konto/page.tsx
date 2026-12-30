@@ -1,9 +1,10 @@
 // Fil: app/konto/page.tsx
-// Status: NY
+// Status: OPDATERET (link til administratorsiden)
 // Viser hvem der er logget ind, arbejdsplads og rolle. Herfra logger man ud.
 // Er man ikke logget ind, sendes man til /login.
 
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -61,8 +62,13 @@ export default async function AccountPage() {
       ) : (
         <ul className="mt-8 space-y-4">
           {admin.data && (
-            <li className="rounded-lg border border-line bg-white p-6 font-bold">
-              Administrator for hele platformen
+            <li className="rounded-lg border border-line bg-white p-6">
+              <span className="block font-bold">
+                Administrator for hele platformen
+              </span>
+              <Link href="/admin" className="mt-2 inline-block text-brand underline">
+                Gå til administratorsiden
+              </Link>
             </li>
           )}
           {memberships.map((m, i) => (
