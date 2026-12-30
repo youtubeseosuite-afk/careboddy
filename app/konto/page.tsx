@@ -1,5 +1,5 @@
 // Fil: app/konto/page.tsx
-// Status: OPDATERET (link til administratorsiden)
+// Status: OPDATERET (leder kan gå til sine brugere)
 // Viser hvem der er logget ind, arbejdsplads og rolle. Herfra logger man ud.
 // Er man ikke logget ind, sendes man til /login.
 
@@ -16,6 +16,7 @@ const roleNames: Record<string, string> = {
 };
 
 type Membership = {
+  organization_id: string;
   full_name: string;
   role: string;
   organizations: { name: string } | null;
@@ -39,7 +40,7 @@ export default async function AccountPage() {
   const [members, admin] = await Promise.all([
     supabase
       .from("members")
-      .select("full_name, role, organizations(name)")
+      .select("organization_id, full_name, role, organizations(name)")
       .eq("user_id", user.id)
       .eq("active", true)
       .returns<Membership[]>(),
@@ -71,14 +72,25 @@ export default async function AccountPage() {
               </Link>
             </li>
           )}
-          {memberships.map((m, i) => (
-            <li key={i} className="rounded-lg border border-line bg-white p-6">
+          {memberships.map((m) => (
+            <li
+              key={m.organization_id}
+              className="rounded-lg border border-line bg-white p-6"
+            >
               <span className="block text-2xl font-bold">
                 {m.organizations?.name}
               </span>
               <span className="mt-1 block text-muted">
                 {m.full_name}, {roleNames[m.role] ?? m.role}
               </span>
+              {m.role === "leader" && (
+                <Link
+                  href={`/brugere/${m.organization_id}`}
+                  className="mt-2 inline-block text-brand underline"
+                >
+                  Tilføj og ret brugere
+                </Link>
+              )}
             </li>
           ))}
           {!admin.data && memberships.length === 0 && (

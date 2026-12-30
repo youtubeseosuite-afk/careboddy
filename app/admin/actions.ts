@@ -1,16 +1,14 @@
 // Fil: app/admin/actions.ts
-// Status: NY
+// Status: OPDATERET (link flyttet til lib)
 // Opretter arbejdsplads, licens og leder, og laver link til at vælge adgangskode.
 // Alle funktioner tjekker først, at brugeren er administrator.
 
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
+import { passwordLink, type Result } from "@/lib/password-link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
-
-export type Result = { ok: boolean; message: string; link?: string } | null;
 
 const TECHNICAL: Result = {
   ok: false,
@@ -29,13 +27,6 @@ async function isAdmin() {
     .eq("user_id", user.id)
     .maybeSingle();
   return Boolean(data);
-}
-
-async function passwordLink(token: string, type: "invite" | "recovery") {
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host");
-  const protocol = h.get("x-forwarded-proto") ?? "https";
-  return `${protocol}://${host}/invitation?${new URLSearchParams({ token, type })}`;
 }
 
 export async function createWorkplace(

@@ -1,55 +1,12 @@
 // Fil: app/admin/forms.tsx
-// Status: NY
+// Status: OPDATERET (svarboks flyttet til components)
 // Formularer på administratorsiden: opret arbejdsplads og lav nyt link.
 
 "use client";
 
-import { useActionState, useState } from "react";
-import { createWorkplace, newPasswordLink, type Result } from "./actions";
-
-const inputClass =
-  "mt-1 block w-full rounded-lg border border-muted bg-white px-4 py-3";
-
-function ResultBox({ result }: { result: Result }) {
-  const [copied, setCopied] = useState<string>();
-  if (!result) return null;
-  const { link } = result;
-
-  return (
-    <div
-      role="status"
-      className={`mt-5 rounded-lg px-4 py-3 ${result.ok ? "border border-brand bg-paper" : "bg-notice"}`}
-    >
-      <p>{result.message}</p>
-      {link && (
-        <>
-          <input
-            readOnly
-            aria-label="Link til at vælge adgangskode"
-            value={link}
-            onFocus={(event) => event.target.select()}
-            className={inputClass}
-          />
-          <button
-            type="button"
-            onClick={() =>
-              navigator.clipboard.writeText(link).then(
-                () => setCopied(link),
-                () => setCopied(undefined),
-              )
-            }
-            className="mt-3 cursor-pointer rounded-lg border border-brand bg-white px-4 py-2 font-bold text-brand"
-          >
-            {copied === link ? "Kopieret" : "Kopiér link"}
-          </button>
-          <p className="mt-3 text-base text-muted">
-            Send det kun til personen selv. Det virker én gang og udløber.
-          </p>
-        </>
-      )}
-    </div>
-  );
-}
+import { useActionState } from "react";
+import { inputClass, ResultBox } from "@/components/result-box";
+import { createWorkplace, newPasswordLink } from "./actions";
 
 export function CreateWorkplaceForm() {
   const [result, action, pending] = useActionState(createWorkplace, null);
