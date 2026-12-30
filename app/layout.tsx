@@ -1,5 +1,5 @@
 // Fil: app/layout.tsx
-// Status: NY
+// Status: OPDATERET (link til Min konto i toppen)
 // Fælles ramme for alle sider: sprog, skrift, top og bund.
 // Navnet "Værktøjer" er midlertidigt og ændres i SITE_NAME.
 // Siden er skjult for Google (robots), indtil den er klar til lancering.
@@ -24,9 +24,12 @@ export default function RootLayout({
     <html lang="da">
       <body className="flex min-h-dvh flex-col bg-paper font-sans text-lg text-ink antialiased">
         <header className="border-b border-line bg-white">
-          <div className="mx-auto flex w-full max-w-3xl items-center px-5">
+          <div className="mx-auto flex w-full max-w-3xl items-center justify-between px-5">
             <Link href="/" className="py-4 text-xl font-bold">
               {SITE_NAME}
+            </Link>
+            <Link href="/konto" className="py-4 font-medium text-brand underline">
+              Min konto
             </Link>
           </div>
         </header>
