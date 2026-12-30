@@ -1,5 +1,5 @@
 // Fil: app/brugere/[org]/actions.ts
-// Status: NY
+// Status: OPDATERET (tydeligere besked, når man er logget ind som en anden)
 // Lederen tilføjer brugere, slår dem til og fra og laver nyt link.
 // Alle funktioner tjekker først, at man er aktiv leder på arbejdspladsen.
 
@@ -10,7 +10,11 @@ import { passwordLink, type Result } from "@/lib/password-link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
-const NO_ACCESS: Result = { ok: false, message: "Du har ikke adgang." };
+const NO_ACCESS: Result = {
+  ok: false,
+  message:
+    "Du er ikke længere logget ind som leder her. Tjek under Min konto, hvem der er logget ind.",
+};
 const TECHNICAL: Result = {
   ok: false,
   message: "Noget gik galt. Prøv igen om lidt.",
@@ -187,7 +191,9 @@ export async function newMemberLink(
       throw memberships.error ?? platformAdmin.error;
     }
     const own = memberships.data?.find((m) => m.organization_id === org);
-    if (!own?.active) return NO_ACCESS;
+    if (!own?.active) {
+      return { ok: false, message: "Personen er ikke en aktiv bruger her." };
+    }
 
     // Et link giver fuld adgang til personens login. Lederen må derfor kun
     // lave det, når loginnet ikke bruges andre steder.
