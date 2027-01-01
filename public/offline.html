@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  Fil: public/offline.html
+  Status: NY
+  Vises i appen, når der ikke er forbindelse til internettet.
+-->
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Ingen forbindelse</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 20vh 1.25rem 2rem;
+        background: #f3f7f8;
+        color: #12303b;
+        font: 1.125rem/1.5 system-ui, sans-serif;
+      }
+      main { max-width: 28rem; margin: 0 auto; }
+      h1 { margin: 0; font-size: 2.25rem; line-height: 1.2; }
+      button {
+        width: 100%;
+        margin-top: 1rem;
+        padding: 0.75rem 1.25rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: #0b5c73;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Ingen forbindelse</h1>
+      <p>
+        Procedurerne kan kun ses med internet, så du altid får den nyeste
+        version. Haster det, så ring til din leder eller sygeplejersken.
+      </p>
+      <button type="button" onclick="location.reload()">Prøv igen</button>
+    </main>
+  </body>
+</html>

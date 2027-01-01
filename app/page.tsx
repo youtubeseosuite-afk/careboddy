@@ -1,5 +1,5 @@
 // Fil: app/page.tsx
-// Status: OPDATERET (Careboddy kan åbnes, mens det er under udvikling)
+// Status: OPDATERET (link til at hente appen)
 // Forsiden med listen over værktøjer. Et nyt værktøj tilføjes i "tools".
 // "slug" er adressen og holdes neutral, så navnet kan ændres uden døde links.
 // "ready: false" viser mærket "Under udvikling".
@@ -57,6 +57,11 @@ export default function HomePage() {
           </li>
         ))}
       </ul>
+      <p className="mt-8 [@media(display-mode:standalone)]:hidden">
+        <Link href="/app" className="text-brand underline">
+          Hent appen til telefonen
+        </Link>
+      </p>
     </>
   );
 }

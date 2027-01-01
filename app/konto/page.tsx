@@ -1,5 +1,5 @@
 // Fil: app/konto/page.tsx
-// Status: OPDATERET (leder kan gå til procedurer)
+// Status: OPDATERET (link til at hente appen)
 // Viser hvem der er logget ind, arbejdsplads og rolle. Herfra logger man ud.
 // Er man ikke logget ind, sendes man til /login.
 
@@ -108,6 +108,12 @@ export default async function AccountPage() {
           )}
         </ul>
       )}
+
+      <p className="mt-8 [@media(display-mode:standalone)]:hidden">
+        <Link href="/app" className="text-brand underline">
+          Hent appen til telefonen
+        </Link>
+      </p>
 
       <form action={logout} className="mt-8">
         <button className="cursor-pointer rounded-lg border border-brand bg-white px-5 py-3 font-bold text-brand hover:bg-brand hover:text-white">
