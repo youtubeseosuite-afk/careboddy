@@ -1,5 +1,5 @@
 // Fil: proxy.ts
-// Status: NY
+// Status: OPDATERET (springer appens egne filer over)
 // Fornyer login, før siden vises, så brugeren ikke bliver smidt af undervejs.
 // Selve adgangskontrollen ligger på siderne og i databasen.
 
@@ -36,5 +36,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|webp|woff2)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|sw.js|offline.html|manifest.webmanifest|.*\\.(?:svg|png|jpg|webp|woff2)$).*)"],
 };
